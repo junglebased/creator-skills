@@ -12,7 +12,7 @@ mkdir -p "$DST"
 YT_SKILLS="yt-script yt-package yt-edit yt-comment yt-plan yt-viral yt-retention yt-shorts yt-seo yt-chapters yt-audit"
 YT_DIR="${CLAUDE_YOUTUBE_DIR:-$HOME/.claude/youtube}"
 mkdir -p "$YT_DIR"
-cp -n "$SRC/yt-voice-template/voice.md" "$YT_DIR/voice.md"
+[ -e "$YT_DIR/voice.md" ] || cp "$SRC/yt-voice-template/voice.md" "$YT_DIR/voice.md"
 
 for s in dl formula transcribe visual-index cf-brief cf-source-gate cf-copy cf-design cf-caption-cta cf-qa cf-publish-pack $YT_SKILLS; do
   [ -d "$SRC/$s" ] || continue
