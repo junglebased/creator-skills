@@ -1,5 +1,10 @@
 # voice.md
 
+> **STATUS: awaiting Berkay's own speech sample.** The "How I actually talk" section below must be built from
+> transcripts where Berkay himself speaks or narrates. The three most-viewed RS films (Awakening of the Soil,
+> Mikro Onarim, Tilya) do not contain his voice (scripted/voiced by others, or interviewees), so they were not used.
+> Until a sample is added, the yt-* skills fall back to the generic guidance in this template.
+
 Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten
 minutes here is worth more than any prompt you will ever write, because on YouTube you have to say
 the words out loud and a script in the wrong voice is unreadable on camera.
