@@ -65,7 +65,7 @@ def block(data):
     key = {i: "n" + re.sub(r"\W", "_", i) for i in name}
     arrow = {"chain": "==>", "uses": "-->", "brand": "-.->", "learns": "-.->"}
     lines = ["```mermaid", "flowchart TB"]
-    # no group boxes: GitHub failed to draw this map with an arrow into a box, so node shape tells the groups apart
+    # no group boxes: the map stays narrow enough to read on GitHub, and node shape tells the groups apart
     first = data["groups"][0]["id"]
     for n in data["nodes"]:
         left, right = ("([", "])") if n["group"] == first else ("[", "]")
