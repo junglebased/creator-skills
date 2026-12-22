@@ -65,23 +65,22 @@ def block(data):
     key = {i: "n" + re.sub(r"\W", "_", i) for i in name}
     arrow = {"chain": "==>", "uses": "-->", "brand": "-.->", "learns": "-.->"}
     lines = ["```mermaid", "flowchart TB"]
-    for g in data["groups"]:
-        lines.append(f'  subgraph {g["id"]}["{g["name"]}"]')
-        lines += [f'    {key[n["id"]]}["{n["name"]}"]' for n in data["nodes"] if n["group"] == g["id"]]
-        lines.append("  end")
-    # one brand-kit.md arrow into the factory group keeps the static diagram readable; the table has every link
+    # no group boxes: GitHub failed to draw this map with an arrow into a box, so node shape tells the groups apart
+    first = data["groups"][0]["id"]
+    for n in data["nodes"]:
+        left, right = ("([", "])") if n["group"] == first else ("[", "]")
+        lines.append(f'  {key[n["id"]]}{left}"{n["name"]}"{right}')
+    # only the first brand-kit.md arrow into the factory is drawn, to keep it readable; the table has every link
     group = {n["id"]: n["group"] for n in data["nodes"]}
-    drawn = set()
+    brand_drawn = False
     for e in data["edges"]:
-        to = key[e["to"]]
         if e["kind"] == "brand" and group[e["to"]] != group[e["from"]]:
-            to = group[e["to"]]
-        line = f'  {key[e["from"]]} {arrow[e["kind"]]} {to}'
-        if line not in drawn:
-            drawn.add(line)
-            lines.append(line)
-    lines += ["```", "", "Thick = the Content Factory order · thin = one skill uses another · dotted = `brand-kit.md`, "
-              "and results coming back to `/formula`.", "",
+            if brand_drawn:
+                continue
+            brand_drawn = True
+        lines.append(f'  {key[e["from"]]} {arrow[e["kind"]]} {key[e["to"]]}')
+    lines += ["```", "", "Round = works alone · square = Content Factory step · thick = the factory order · thin = one skill uses "
+              "another · dotted = `brand-kit.md` (later steps read it too, see the table) and results coming back to `/formula`.", "",
               "<details><summary>Every connection as a table</summary>", "", "| From | Hands over | To |", "|---|---|---|"]
     lines += [f'| `{name[e["from"]]}` | {e["carries"]} | `{name[e["to"]]}` |' for e in data["edges"]]
     lines += ["", "</details>"]

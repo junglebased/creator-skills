@@ -24,22 +24,18 @@ Arrows follow the files: what one skill hands to the next. The [Creator Skills p
 <!-- skill-map:start -->
 ```mermaid
 flowchart TB
-  subgraph kit["Tools that work alone"]
-    ndl["/dl"]
-    ntranscribe["/transcribe"]
-    nformula["/formula"]
-    nbrand_identity["/brand-identity"]
-    nvisual_index["/visual-index"]
-  end
-  subgraph factory["Content Factory"]
-    ncf_brief["/cf-brief"]
-    ncf_source_gate["/cf-source-gate"]
-    ncf_copy["/cf-copy"]
-    ncf_design["/cf-design"]
-    ncf_caption_cta["/cf-caption-cta"]
-    ncf_qa["/cf-qa"]
-    ncf_publish_pack["/cf-publish-pack"]
-  end
+  ndl(["/dl"])
+  ntranscribe(["/transcribe"])
+  nformula(["/formula"])
+  nbrand_identity(["/brand-identity"])
+  nvisual_index(["/visual-index"])
+  ncf_brief["/cf-brief"]
+  ncf_source_gate["/cf-source-gate"]
+  ncf_copy["/cf-copy"]
+  ncf_design["/cf-design"]
+  ncf_caption_cta["/cf-caption-cta"]
+  ncf_qa["/cf-qa"]
+  ncf_publish_pack["/cf-publish-pack"]
   ncf_brief ==> ncf_source_gate
   ncf_source_gate ==> nvisual_index
   nvisual_index ==> ncf_copy
@@ -56,11 +52,11 @@ flowchart TB
   nformula --> ncf_design
   nvisual_index --> ncf_design
   nbrand_identity -.-> nformula
-  nbrand_identity -.-> factory
+  nbrand_identity -.-> ncf_brief
   ncf_publish_pack -.-> nformula
 ```
 
-Thick = the Content Factory order · thin = one skill uses another · dotted = `brand-kit.md`, and results coming back to `/formula`.
+Round = works alone · square = Content Factory step · thick = the factory order · thin = one skill uses another · dotted = `brand-kit.md` (later steps read it too, see the table) and results coming back to `/formula`.
 
 <details><summary>Every connection as a table</summary>
 
