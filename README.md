@@ -1,6 +1,6 @@
 # Creator Skills for Claude
 
-Four Claude skills that turn the posts you save into a content system.
+Claude skills that turn the posts you save into a content system: five that work alone, and a Content Factory that chains them from idea to a ready-to-post piece.
 
 | Skill | What it does |
 |---|---|
@@ -16,6 +16,79 @@ Built by a documentary filmmaker ([@junglebased](https://instagram.com/junglebas
 ## Content Factory skills (one piece = one folder, see `docs/CF-PIECE-CONTRACT.md`)
 `/cf-brief` → `/cf-source-gate` → `/visual-index` (index + select + series look) → `/cf-copy` → `/cf-design` → `/cf-caption-cta` → `/cf-qa` → `/cf-publish-pack`.
 Shared rules (line breaks, one Claude Design canvas with Swipe view, one grade per piece): `docs/CF-PRODUCTION-RULES.md`. `cf-qa` and `cf-publish-pack` ship scripts; the others are method skills that build on `/formula`, `/transcribe` and your brand kit.
+
+## How the skills connect
+
+Arrows follow the files: what one skill hands to the next. The [Creator Skills page](https://berkaytunali.com/tools/creatorskills/) has an interactive version where you can tap a skill.
+
+<!-- skill-map:start -->
+```mermaid
+flowchart TB
+  ndl(["/dl"])
+  ntranscribe(["/transcribe"])
+  nformula(["/formula"])
+  nbrand_identity(["/brand-identity"])
+  nvisual_index(["/visual-index"])
+  ncf_brief["/cf-brief"]
+  ncf_source_gate["/cf-source-gate"]
+  ncf_copy["/cf-copy"]
+  ncf_design["/cf-design"]
+  ncf_caption_cta["/cf-caption-cta"]
+  ncf_qa["/cf-qa"]
+  ncf_publish_pack["/cf-publish-pack"]
+  ncf_brief ==> ncf_source_gate
+  ncf_source_gate ==> nvisual_index
+  nvisual_index ==> ncf_copy
+  ncf_copy ==> ncf_design
+  ncf_design ==> ncf_caption_cta
+  ncf_caption_cta ==> ncf_qa
+  ncf_qa ==> ncf_publish_pack
+  ndl --> nformula
+  ntranscribe --> nformula
+  nvisual_index --> nformula
+  ntranscribe --> ncf_source_gate
+  nformula --> ncf_brief
+  nformula --> ncf_copy
+  nformula --> ncf_design
+  nvisual_index --> ncf_design
+  nbrand_identity -.-> nformula
+  nbrand_identity -.-> ncf_brief
+  ncf_publish_pack -.-> nformula
+```
+
+Round = works alone · square = Content Factory step · thick = the factory order · thin = one skill uses another · dotted = `brand-kit.md` (later steps read it too, see the table) and results coming back to `/formula`.
+
+<details><summary>Every connection as a table</summary>
+
+| From | Hands over | To |
+|---|---|---|
+| `/cf-brief` | brief.md | `/cf-source-gate` |
+| `/cf-source-gate` | cleared sources | `/visual-index` |
+| `/visual-index` | selected visuals | `/cf-copy` |
+| `/cf-copy` | slides.json | `/cf-design` |
+| `/cf-design` | finished slides | `/cf-caption-cta` |
+| `/cf-caption-cta` | caption.md | `/cf-qa` |
+| `/cf-qa` | QA.md | `/cf-publish-pack` |
+| `/dl` | posts and captions | `/formula` |
+| `/transcribe` | transcripts | `/formula` |
+| `/visual-index` | a visual per slide | `/formula` |
+| `/transcribe` | timecoded quotes | `/cf-source-gate` |
+| `/formula` | reference format, hook bank | `/cf-brief` |
+| `/formula` | hook bank, format template | `/cf-copy` |
+| `/formula` | the design step | `/cf-design` |
+| `/visual-index` | graded pictures | `/cf-design` |
+| `/brand-identity` | brand-kit.md | `/formula` |
+| `/brand-identity` | brand-kit.md | `/cf-brief` |
+| `/brand-identity` | brand-kit.md | `/cf-copy` |
+| `/brand-identity` | brand-kit.md | `/cf-design` |
+| `/brand-identity` | brand-kit.md | `/cf-caption-cta` |
+| `/brand-identity` | brand-kit.md | `/cf-qa` |
+| `/cf-publish-pack` | 48-hour results | `/formula` |
+
+</details>
+<!-- skill-map:end -->
+
+The map lives in `docs/skill-map.json`. After adding a skill or a link, run `python3 scripts/skill_map.py`: it checks the map against the skills and rewrites this section.
 
 ## What a Format DNA report looks like
 
