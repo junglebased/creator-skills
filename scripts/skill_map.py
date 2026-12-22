@@ -64,7 +64,7 @@ def block(data):
     name = {n["id"]: n["name"] for n in data["nodes"]}
     key = {i: "n" + re.sub(r"\W", "_", i) for i in name}
     arrow = {"chain": "==>", "uses": "-->", "brand": "-.->", "learns": "-.->"}
-    lines = ["```mermaid", "flowchart LR"]
+    lines = ["```mermaid", "flowchart TB"]
     for g in data["groups"]:
         lines.append(f'  subgraph {g["id"]}["{g["name"]}"]')
         lines += [f'    {key[n["id"]]}["{n["name"]}"]' for n in data["nodes"] if n["group"] == g["id"]]

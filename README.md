@@ -23,7 +23,7 @@ Arrows follow the files: what one skill hands to the next. The [Creator Skills p
 
 <!-- skill-map:start -->
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph kit["Tools that work alone"]
     ndl["/dl"]
     ntranscribe["/transcribe"]
